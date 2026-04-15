@@ -1,0 +1,51 @@
+import os
+
+# Path to the user file
+USER_FILE = "user.txt"
+
+def initialize_user_file():
+    """Creates the user file if it doesn't already exist."""
+    if not os.path.exists(USER_FILE):
+        open(USER_FILE, "w").close()
+
+def register_user(username, password):
+    """Registers a new user by adding their credentials to the file."""
+    initialize_user_file()
+
+    # Check if the user already exists
+    with open(USER_FILE, "r") as file:
+        users = file.readlines()
+        for user in users:
+            stored_username, _ = user.strip().split(',')
+            if stored_username == username:
+                print("Username already exists.")
+                return False
+
+    # Append new user credentials to the file
+    with open(USER_FILE, "a") as file:
+        file.write(f"{username},{password}\n")
+    print("Registration successful.")
+    return True
+
+def login_user(username, password):
+    """Validates user credentials for login."""
+    initialize_user_file()
+
+    # Check credentials
+    with open(USER_FILE, "r") as file:
+        users = file.readlines()
+        for user in users:
+            stored_username, stored_password = user.strip().split(',')
+            if stored_username == username and stored_password == password:
+                print("Login successful!")
+                return True
+    print("Invalid username or password.")
+    return False
+
+# Example usage
+if __name__ == "__main__":
+    # Register a new user
+    register_user("testuser", "password123")
+
+    # Try to log in
+    login_user("testuser", "password123")

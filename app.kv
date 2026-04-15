@@ -1,0 +1,135 @@
+<LoginScreen>:
+    BoxLayout:
+        orientation: 'vertical'
+        padding: 50
+        spacing: 10
+        Label:
+            text: "Login to FitMonitor"
+            font_size: 32
+        TextInput:
+            id: username
+            hint_text: "Username"
+        TextInput:
+            id: password
+            hint_text: "Password"
+            password: True
+        Button:
+            text: "Login"
+            on_release: root.login(username.text, password.text)
+        Button:
+            text: "Register"
+            on_release: app.root.current = 'register'
+
+<RegisterScreen>:
+    BoxLayout:
+        orientation: 'vertical'
+        padding: 50
+        spacing: 10
+        Label:
+            text: "Register"
+            font_size: 32
+        TextInput:
+            id: new_username
+            hint_text: "New Username"
+        TextInput:
+            id: new_password
+            hint_text: "New Password"
+            password: True
+        Button:
+            text: "Register"
+            on_release: root.register(new_username.text, new_password.text)
+        Button:
+            text: "Back to Login"
+            on_release: app.root.current = 'login'
+
+<BMIScreen>:
+    BoxLayout:
+        orientation: 'vertical'
+        padding: 50
+        spacing: 10
+        Label:
+            text: "BMI Calculator"
+            font_size: 32
+        TextInput:
+            id: weight
+            hint_text: "Weight (kg)"
+        TextInput:
+            id: height
+            hint_text: "Height (cm)"
+        Button:
+            text: "Calculate BMI"
+            on_release: root.calculate_bmi(weight.text, height.text)
+        Label:
+            id: bmi_result
+            text: ""
+        Label:
+            id: exercise_suggestion
+            text: ""
+        Button:
+            text: "Yoga Suggestions"
+            on_release: app.root.current = 'yoga'
+        Button:
+            text: 'Back to Cards'
+            on_press: root.manager.current = 'cards'
+
+<YogaScreen>:
+    BoxLayout:
+        orientation: 'vertical'
+        padding: 50
+        spacing: 10
+        Label:
+            text: "Suggested Exercises"
+            font_size: 32
+        Label:
+            text: root.suggest_exercises()
+        Button:
+            text: "Back to BMI"
+            on_release: app.root.current = 'bmi'
+        Button:
+            text: 'Back to Cards'
+            on_press: root.manager.current = 'cards'
+
+<MedicationsScreen>:
+    BoxLayout:
+        orientation: 'vertical'
+        padding: 50
+        spacing: 10
+        Label:
+            text: "Medications Screen"
+            font_size: 32
+        Button:
+            text: 'Back to Cards'
+            on_press: root.manager.current = 'cards'
+
+<TDEEApp>:
+    BoxLayout:
+        orientation: 'vertical'
+        padding: 50
+        spacing: 10
+        Label:
+            text: "TDEE Calculator"
+            font_size: 32
+        Button:
+            text: 'Back to Cards'
+            on_press: root.manager.current = 'cards'
+
+<CardScreen>:
+    BoxLayout:
+        orientation: 'vertical'
+        Label:
+            text: 'Health Monitoring'
+            font_size: '32sp'
+            size_hint_y: None
+            height: '50dp'
+        Button:
+            text: 'BMI Calculator'
+            on_press: app.root.current = 'bmi'
+        Button:
+            text: 'TDEE Calculator'
+            on_press: app.root.current = 'tdee'
+        Button:
+            text: 'Yoga Exercises'
+            on_press: app.root.current = 'yoga'
+        Button:
+            text: 'Medication Suggestions'
+            on_press: app.root.current = 'medications'

@@ -1,0 +1,12 @@
+[tool.briefcase]
+project_name = "FitMonitor"
+bundle = "com.example"
+app_name = "FitMonitor"
+version = "1.0.0"
+requires = ["kivy"]
+
+[tool.briefcase.app.FitMonitor]
+formal_name = "FitMonitor"
+description = "A fitness monitoring app"
+license = "MIT"  # Specify the license, e.g., "MIT" or "Apache-2.0"
+sources = ["src"]  # Point to your source code directory (replace "src" if needed)

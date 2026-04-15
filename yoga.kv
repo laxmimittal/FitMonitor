@@ -1,0 +1,104 @@
+<YogaScreen>:
+    BoxLayout:
+        orientation: 'vertical'
+        padding: [20, 50, 90, 90]  # Adjusted padding for proper alignment
+        spacing: 50
+
+        Label:
+            text: "Suggested Exercises"
+            font_size: 24
+            size_hint_y: None
+            height: 40
+            color : 0,0,1,1 #blue colour
+
+        BoxLayout:
+            orientation: 'horizontal'
+            spacing: 10
+            size_hint_y: None
+            height: 40
+            Label:
+                text: "Enter Systolic BP:"
+            TextInput:
+                id: systolic_input
+                multiline: False
+                input_filter: 'int'
+
+        BoxLayout:
+            orientation: 'horizontal'
+            spacing: 10
+            size_hint_y: None
+            height: 40
+            Label:
+                text: "Enter Diastolic BP:"
+            TextInput:
+                id: diastolic_input
+                multiline: False
+                input_filter: 'int'
+
+        BoxLayout:
+            orientation: 'horizontal'
+            spacing: 10
+            size_hint_y: None
+            height: 40
+            Label:
+                text: "Enter Heart Rate:"
+            TextInput:
+                id: heart_rate_input
+                multiline: False
+                input_filter: 'int'
+
+        BoxLayout:
+            orientation: 'horizontal'
+            spacing: 10
+            size_hint_y: None
+            height: 40
+            Label:
+                text: "Enter Glucose Level:"
+            TextInput:
+                id: glucose_input
+                multiline: False
+                input_filter: 'int'
+
+        BoxLayout:
+            orientation: 'horizontal'
+            spacing: 10
+            size_hint_y: None
+            height: 40
+            Label:
+                text: "Enter Cholesterol Level:"
+            TextInput:
+                id: cholesterol_input
+                multiline: False
+                input_filter: 'int'
+
+        BoxLayout:
+            orientation: 'horizontal'
+            spacing: 10
+            size_hint_y: None
+            height: 40
+            Label:
+                text: "Select Fitness Level:"
+            Spinner:
+                id: fitness_level_spinner
+                text: 'Beginner'
+                values: ['Beginner', 'Intermediate', 'Advanced']
+
+        Button:
+            text: "Get Yoga Suggestions"
+            on_release: root.suggest_exercises(systolic_input.text, diastolic_input.text, heart_rate_input.text, fitness_level_spinner.text, glucose_input.text, cholesterol_input.text)
+
+        Label:
+            id: exercise_label
+            text: "Your exercise suggestions will appear here."
+            font_size: 18
+            size_hint_y: None
+            height: 40
+            color: 1, 0, 0, 1  # Red color for visibility when suggestions are displayed
+
+        Button:
+            text: "Back to BMI"
+            on_release: app.root.current = 'bmi'
+
+        Button:
+            text: 'Back to Cards'
+            on_press: root.go_back()

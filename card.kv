@@ -1,0 +1,24 @@
+<CardScreen>:
+    BoxLayout:
+        orientation: 'vertical'
+        Label:
+            text: 'Health Monitoring'
+            font_size: '32sp'
+            size_hint_y: None
+            height: '50dp'
+
+        Button:
+            text: 'BMI Calculator'
+            on_press: app.root.current = 'bmi'
+
+        Button:
+            text: 'TDEE Calculator'
+            on_press: app.root.current = 'tdee'
+
+        Button:
+            text: 'Yoga Exercises'
+            on_press: app.root.current = 'yoga'
+
+        Button:
+            text: 'Medication Suggestions'
+            on_press: app.root.current = 'medications'

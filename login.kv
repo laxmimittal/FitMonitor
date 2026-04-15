@@ -1,0 +1,21 @@
+<LoginScreen>:
+    BoxLayout:
+        orientation: 'vertical'
+        padding: 50
+        spacing: 10
+        Label:
+            text: "Login to FitMonitor"
+            font_size: 32
+        TextInput:
+            id: username
+            hint_text: "Username"
+        TextInput:
+            id: password
+            hint_text: "Password"
+            password: True
+        Button:
+            text: "Login"
+            on_release: root.login(username.text, password.text)
+        Button:
+            text: "Register"
+            on_release: app.root.current = 'register'

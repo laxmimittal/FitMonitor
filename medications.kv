@@ -1,0 +1,41 @@
+<MedicationsScreen>:
+    BoxLayout:
+        orientation: 'vertical'
+        padding: 80
+        spacing: 7
+        Label:
+            text: "Symptom Input"
+            font_size: 32
+        TextInput:
+            id: age
+            hint_text: "Age"
+        TextInput:
+            id: systolic_bp
+            hint_text: "Systolic BP (mmHg)"
+        TextInput:
+            id: diastolic_bp
+            hint_text: "Diastolic BP (mmHg)"
+        TextInput:
+            id: heart_rate
+            hint_text: "Heart Rate (BPM)"
+        TextInput:
+            id: glucose
+            hint_text: "Blood Glucose (mg/dL)"
+        TextInput:
+            id: cholesterol
+            hint_text: "Cholesterol (mg/dL)"
+        Button:
+            text: "Submit Symptoms"
+            on_release: root.input_symptoms(age.text, systolic_bp.text, diastolic_bp.text, heart_rate.text, glucose.text, cholesterol.text)
+
+        Button:
+            text: 'Back to Cards'
+            on_press: root.go_back()
+
+        Label:
+            id: suggestion_label  # New label to display suggestions
+            text: ""
+            font_size: 20
+            color: (1, 0, 0, 1)  # red color
+
+

@@ -1,0 +1,77 @@
+<TDEEApp>:
+    BoxLayout:
+        orientation: 'vertical'
+        padding: 20
+        spacing: 10
+
+        Label:
+            text: "TDEE Calculator"
+            font_size: 32
+            color: 0, 0, 1, 1  # Blue text
+
+        # Age input
+        BoxLayout:
+            orientation: 'horizontal'
+            size_hint_y: None
+            height: '40dp'
+            Label:
+                text: "Age:"
+                size_hint_x: 0.3
+            TextInput:
+                id: age_input
+                hint_text: "Enter age"
+                multiline: False
+
+        # Weight input
+        BoxLayout:
+            orientation: 'horizontal'
+            size_hint_y: None
+            height: '40dp'
+            Label:
+                text: "Weight (kg):"
+                size_hint_x: 0.3
+            TextInput:
+                id: weight_input
+                hint_text: "Enter weight in kg"
+                multiline: False
+
+        # Height input
+        BoxLayout:
+            orientation: 'horizontal'
+            size_hint_y: None
+            height: '40dp'
+            Label:
+                text: "Height (cm):"
+                size_hint_x: 0.3
+            TextInput:
+                id: height_input
+                hint_text: "Enter height in cm"
+                multiline: False
+
+        # Activity level selection
+        Label:
+            text: "Activity Level"
+            font_size: 18
+        Spinner:
+            id: activity_spinner
+            text: "Select activity level"
+            values: ["Sedentary", "Lightly Active", "Moderately Active", "Very Active", "Extra Active"]
+            size_hint_y: None
+            height: '40dp'
+
+        # Calculate Button
+        Button:
+            text: "Calculate TDEE"
+            size_hint_y: None
+            height: '50dp'
+            on_release: root.calculate_tdee()
+
+        # Result Label
+        Label:
+            id: result_label
+            text: "Your TDEE will appear here"
+            font_size: 18
+            color: 0, 0.5, 0, 1  # Green text
+        Button:
+            text: 'Back to Cards'
+            on_press: root.go_back()

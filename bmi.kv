@@ -1,0 +1,30 @@
+<BMIScreen>:
+    BoxLayout:
+        orientation: 'vertical'
+        padding: 50
+        spacing: 10
+        Label:
+            text: "BMI Calculator"
+            font_size: 32
+            color : 0,0,1,1 #blue colour
+        TextInput:
+            id: weight
+            hint_text: "Weight (kg)"
+        TextInput:
+            id: height
+            hint_text: "Height (cm)"
+        Button:
+            text: "Calculate BMI"
+            on_release: root.calculate_bmi(weight.text, height.text)
+        Label:
+            id: bmi_result
+            text: ""
+        Label:
+            id: exercise_suggestion
+            text: ""
+        Button:
+            text: "Yoga Suggestions"
+            on_release: app.root.current = 'yoga'
+        Button:
+            text: 'Back to Cards'
+            on_press: root.go_back()
